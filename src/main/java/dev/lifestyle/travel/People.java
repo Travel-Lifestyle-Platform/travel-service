@@ -41,8 +41,10 @@ class People {
 
 	private final Map<String, Known> known = new ConcurrentHashMap<>();
 
-	People(@Value("${identity.url}") String url, @Value("${identity.cache}") Duration ttl, Clock clock) {
-		this.http = RestClient.create(url);
+	People(@Value("${identity.url}") String url, @Value("${identity.cache}") Duration ttl, Clock clock,
+			RestClient.Builder builder) {
+		// The auto-configured builder: the call to identity-service is part of the caller's trace (ADR-026).
+		this.http = builder.baseUrl(url).build();
 		this.ttl = ttl;
 		this.clock = clock;
 	}
